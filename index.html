@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LifeLine Hospital Management System</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Modern UI enhancement for submission notifications */
+        .alert-box {
+            display: none;
+            padding: 15px;
+            margin: 20px auto;
+            width: 80%;
+            max-width: 500px;
+            border-radius: 6px;
+            text-align: center;
+            font-weight: bold;
+        }
+        .alert-success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <div class="logo">
+            🏥 LifeLine Hospital
+        </div>
+
+        <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="#form">Admission</a></li>
+            <li><a href="/patients">Patients</a></li>
+        </ul>
+    </nav>
+
+    <header class="hero">
+        <h1>Welcome to LifeLine Hospital</h1>
+
+        <p>
+            Fast, secure, and reliable patient admission
+            management for better healthcare services.
+        </p>
+
+        <a href="#form" class="hero-btn">
+            Register Patient
+        </a>
+    </header>
+
+    <div id="statusAlert" class="alert-box alert-success">
+        🎉 Patient Registered Successfully!
+    </div>
+
+    <section class="features">
+
+        <div class="feature-card">
+            <h3>🩺 Expert Doctors</h3>
+            <p>Experienced specialists available 24×7.</p>
+        </div>
+
+        <div class="feature-card">
+            <h3>🚑 Emergency Care</h3>
+            <p>Immediate medical support and ambulance services.</p>
+        </div>
+
+        <div class="feature-card">
+            <h3>💙 Patient Safety</h3>
+            <p>Secure and confidential patient information handling.</p>
+        </div>
+
+    </section>
+
+    <section class="container">
+
+        <div class="form-card" id="form">
+
+            <h2>Patient Admission Form</h2>
+
+            <form action="/add-patient" method="POST">
+
+                <label for="name">Patient Name</label>
+                <input
+                    type="text"
+                    id="name"
+                    name="name"
+                    placeholder="Enter full name"
+                    required
+                >
+
+                <label for="age">Age</label>
+                <input
+                    type="number"
+                    id="age"
+                    name="age"
+                    min="1"
+                    max="120"
+                    placeholder="Enter age"
+                    required
+                >
+
+                <label for="gender">Gender</label>
+                <select id="gender" name="gender" required>
+                    <option value="">Select Gender</option>
+                    <option>Male</option>
+                    <option>Female</option>
+                    <option>Other</option>
+                </select>
+
+                <label for="dob">Date of Birth</label>
+                <input
+                    type="date"
+                    id="dob"
+                    name="dob"
+                    required
+                >
+
+                <label for="phone">Phone Number</label>
+                <input
+                    type="tel"
+                    id="phone"
+                    name="phone"
+                    placeholder="Enter phone number"
+                    required
+                >
+
+                <label for="address">Address</label>
+                <textarea
+                    id="address"
+                    name="address"
+                    rows="3"
+                    placeholder="Enter complete address"
+                    required
+                ></textarea>
+
+                <label for="disease">Disease / Illness</label>
+                <input
+                    type="text"
+                    id="disease"
+                    name="disease"
+                    placeholder="Enter disease or symptoms"
+                    required
+                >
+
+                <button type="submit">
+                    Admit Patient
+                </button>
+
+            </form>
+
+            <a class="view-btn" href="/patients">
+                View Patient Records
+            </a>
+
+        </div>
+
+    </section>
+
+    <section class="contact-section">
+
+        <h2>Emergency Contact</h2>
+
+        <p>📞 Helpline: +91 1800-111-222</p>
+        <p>📍 Ghaziabad, Uttar Pradesh</p>
+        <p>📧 Email: support@lifelinehospital.com</p>
+
+    </section>
+
+    <footer>
+        <p>
+            © 2026 LifeLine Hospital Management System |
+            Caring for Life, Every Day.
+        </p>
+    </footer>
+
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+        if (urlParams.get('success') === 'true') {
+            const alertBox = document.getElementById('statusAlert');
+            alertBox.style.display = 'block';
+            // Smooth fade/hide alert box after 4 seconds
+            setTimeout(() => { alertBox.style.display = 'none'; }, 4000);
+        }
+    </script>
+</body>
+</html>

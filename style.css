@@ -1,0 +1,341 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    background:#f4f8fb;
+    color:#333;
+    line-height:1.6;
+}
+
+/* NAVBAR */
+
+nav{
+    position:sticky;
+    top:0;
+    z-index:1000;
+    background:#0077b6;
+    color:white;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:18px 60px;
+    box-shadow:0 3px 10px rgba(0,0,0,.1);
+}
+
+.logo{
+    font-size:28px;
+    font-weight:700;
+}
+
+nav ul{
+    list-style:none;
+    display:flex;
+    gap:30px;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    font-weight:600;
+    transition:.3s;
+}
+
+nav a:hover{
+    color:#caf0f8;
+}
+
+/* HERO SECTION */
+
+.hero{
+    background:linear-gradient(135deg,#0096c7,#48cae4);
+    color:white;
+    text-align:center;
+    padding:90px 20px;
+}
+
+.hero h1{
+    font-size:48px;
+    margin-bottom:15px;
+}
+
+.hero p{
+    max-width:700px;
+    margin:auto;
+    font-size:18px;
+}
+
+.hero-btn{
+    display:inline-block;
+    margin-top:30px;
+    background:white;
+    color:#0077b6;
+    text-decoration:none;
+    padding:14px 28px;
+    border-radius:30px;
+    font-weight:bold;
+    transition:.3s;
+}
+
+.hero-btn:hover{
+    transform:translateY(-3px);
+    box-shadow:0 8px 20px rgba(0,0,0,.2);
+}
+
+/* ALERT / SUCCESS MESSAGES */
+
+.alert-box {
+    display: none;
+    padding: 15px;
+    margin: 30px auto 0;
+    width: 90%;
+    max-width: 700px;
+    border-radius: 10px;
+    text-align: center;
+    font-weight: 600;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+.alert-success {
+    background-color: #e8f5e9;
+    color: #2e7d32;
+    border: 1px solid #c8e6c9;
+}
+
+/* FEATURES */
+
+.features{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:25px;
+    padding:50px;
+}
+
+.feature-card{
+    background:white;
+    padding:30px;
+    text-align:center;
+    border-radius:15px;
+    box-shadow:0 5px 15px rgba(0,0,0,.08);
+    transition:.3s;
+}
+
+.feature-card:hover{
+    transform:translateY(-8px);
+}
+
+.feature-card h3{
+    color:#023e8a;
+    margin-bottom:12px;
+}
+
+/* FORM CONTAINER */
+
+.container{
+    display:flex;
+    justify-content:center;
+    padding:30px 20px 60px;
+}
+
+.form-card{
+    width:700px;
+    background:white;
+    padding:35px;
+    border-radius:20px;
+    box-shadow:0 10px 30px rgba(0,0,0,.12);
+}
+
+.form-card h2{
+    text-align:center;
+    color:#023e8a;
+    margin-bottom:30px;
+}
+
+label{
+    display:block;
+    margin-top:18px;
+    margin-bottom:8px;
+    font-weight:600;
+}
+
+input,
+select,
+textarea{
+    width:100%;
+    padding:14px;
+    border:1px solid #d1d5db;
+    border-radius:10px;
+    font-size:15px;
+    transition:.3s;
+}
+
+input:focus,
+select:focus,
+textarea:focus{
+    outline:none;
+    border-color:#0096c7;
+    box-shadow:0 0 8px rgba(0,150,199,.2);
+}
+
+button{
+    width:100%;
+    margin-top:30px;
+    padding:15px;
+    border:none;
+    border-radius:10px;
+    background:#0077b6;
+    color:white;
+    font-size:17px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:.3s;
+}
+
+button:hover{
+    background:#023e8a;
+    transform:translateY(-2px);
+}
+
+.view-btn{
+    display:block;
+    text-align:center;
+    margin-top:20px;
+    text-decoration:none;
+    color:#0077b6;
+    font-weight:bold;
+    transition:.3s;
+}
+
+.view-btn:hover{
+    color:#023e8a;
+}
+
+/* DYNAMIC PATIENTS TABLE VIEW */
+
+.table-container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 40px auto;
+    overflow-x: auto;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+}
+
+.records-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 800px;
+}
+
+.records-table th, 
+.records-table td {
+    padding: 16px 20px;
+    text-align: left;
+    border-bottom: 1px solid #eef2f5;
+}
+
+.records-table th {
+    background-color: #0077b6;
+    color: white;
+    font-weight: 600;
+}
+
+.records-table tr:hover {
+    background-color: #f8fafc;
+}
+
+.disease-tag {
+    background: #ffebe6; 
+    color: #cc3300; 
+    padding: 4px 10px; 
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 600;
+    display: inline-block;
+}
+
+.back-link {
+    display: inline-block;
+    margin: 20px auto;
+    padding: 12px 24px;
+    background: #0077b6;
+    color: white;
+    text-decoration: none;
+    border-radius: 30px;
+    font-weight: bold;
+    transition: .3s;
+}
+
+.back-link:hover {
+    background: #023e8a;
+    transform: translateY(-2px);
+}
+
+/* CONTACT */
+
+.contact-section{
+    background:white;
+    text-align:center;
+    padding:50px 20px;
+}
+
+.contact-section h2{
+    color:#023e8a;
+    margin-bottom:20px;
+}
+
+.contact-section p{
+    margin:10px 0;
+}
+
+/* FOOTER */
+
+footer{
+    background:#023e8a;
+    color:white;
+    text-align:center;
+    padding:25px;
+    margin-top:30px;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media(max-width:768px){
+    nav{
+        flex-direction:column;
+        gap:15px;
+        padding:20px;
+    }
+
+    nav ul{
+        flex-wrap:wrap;
+        justify-content:center;
+        gap:15px;
+    }
+
+    .hero h1{
+        font-size:34px;
+    }
+
+    .hero p{
+        font-size:16px;
+    }
+
+    .features{
+        padding:25px;
+    }
+
+    .form-card{
+        width:100%;
+        padding:25px;
+    }
+    
+    .table-container {
+        width: 95%;
+        margin: 20px auto;
+    }
+}
